@@ -3,7 +3,7 @@
 import puppeteer from 'puppeteer-core';
 import { mkdirSync } from 'fs';
 
-const APP = 'http://localhost:4324/index.html';
+const APP = process.env.APP || 'http://localhost:4324/index.html';
 // Sizes: App Store 428x926 @3 = 1284x2778; Play phone 360x720 @3 = 1080x2160 (max 2:1);
 // Play 7" tablet 540x960 @2 = 1080x1920; Play 10" tablet 720x1280 @2 = 1440x2560 (both 9:16).
 const MODES = {
