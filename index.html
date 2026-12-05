@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#F8F1E4">
+<meta name="theme-color" content="#faf6f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F8F1E4; --paper-2:#EFE3CB; --sheet:#FFFBF3; --ink:#1C1D22; --ink-2:#4A4550;
@@ -431,17 +431,232 @@ h2::after{content:'';flex:none;width:22px;height:3px;border-radius:3px;backgroun
 .cover .big24,.cover .big24 small,.lbl,.dcard.none .qm,.stage-t,.digits,.ready-t,.cap b,.how .hn,.how b,.note b,.note .money,.itemrow .pr,.ask h3,.entry .amt,.day,.bravo h3,.bravo .sum,.fact b,.chart h3,.remember b,.chal-h,details.dm .t b,.tip b,.prof-t b,.mode,.opt-h,.cel h3{font-family:var(--display)!important;font-weight:800!important}
 .cover .big24{letter-spacing:-4px}
 .digits{font-variant-numeric:tabular-nums}
+
+/* ---------- 2026-12 look "A": the same family as המאזן. Cream page, white rounded cards,
+   a warm gradient hero, Rubik numbers, a dark main button, line icons. ---------- */
+:root{--paper:#faf6f1;--sheet:#fff;--ink:#1f1b22;--ink-2:#8b8289;--rose:#d0435d;--rose-2:#b3324c;--blush:#fde7ea;--sun:#f2bf4d;--sun-pale:#fdf1d6;--sage-pale:#e4f1e4;--line:#efe7dc;
+  --grad:linear-gradient(140deg,#d0435d 0%,#e9775a 55%,#f2bf4d 100%);--display:'Rubik',system-ui,sans-serif;--card:0 2px 10px rgba(31,27,34,.05)}
+body{background:var(--paper)!important;color:var(--ink);font-family:'Assistant',system-ui,sans-serif}
+body.splash{background:var(--grad)!important;background-attachment:fixed!important;color:#fff}
+.display,h2,.hdr h1,.onb h1,.motto,.btn,.mine .dn,.cover .big24,.lbl,.stage-t,.digits,.ready-t,.cap b,.how .hn,.how b,.note b,.note .money,.itemrow .pr,.ask h3,.entry .amt,.day,.bravo h3,.bravo .sum,.fact b,.chart h3,.remember b,.chal-h,details.dm .t b,.tip b,.prof-t b,.mode,.opt-h,.cel h3,.ils{font-family:'Rubik',system-ui,sans-serif!important}
+.hdr h1,.onb h1,h2,.bravo .sum,.fact b,.note .money,.itemrow .pr{font-weight:900!important}
+.hdr{align-items:center}
+.hdr h1{font-size:30px}
+.hdr h1::after{content:'.';color:var(--rose)}
+.hdr .sub{font-size:14px;font-weight:600;color:var(--ink-2);margin-top:2px}
+.me-btn{width:48px;height:48px;border-radius:50%!important;background:var(--sun);border:0!important;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(31,27,34,.12)!important}
+.back{color:var(--ink);text-decoration:none;font-size:15px;gap:4px;background:#fff;border-radius:99px;padding:0 14px;min-height:38px;box-shadow:var(--card);margin-bottom:10px}
+.back::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:2px}
+h2{font-size:21px!important;margin:24px 2px 10px}
+h2::after{display:none}
+.hint,.muted{color:var(--ink-2)}
+
+/* buttons */
+.btn{background:var(--ink)!important;color:#fff!important;border-radius:18px!important;min-height:58px;font-weight:800!important;font-size:18px!important;box-shadow:0 10px 24px -12px rgba(31,27,34,.55)!important;gap:8px}
+.btn::before{content:none}
+.btn.ghost{background:#fff!important;color:var(--ink)!important;box-shadow:var(--card)!important;border:0!important}
+.btn.sun{background:var(--sun)!important;color:var(--ink)!important}
+.btn.hot{background:var(--grad)!important}
+.btn .ic{width:20px;height:20px}
+.link{color:var(--rose);text-decoration:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* surfaces: white, round, no outlines */
+.sheet,.page,.bubble,.dtag,.ask,.how li,.note,.bravo,.prof,.look-stage,.cel,.remember,.pol,.entry .ph,.field,.chip,.dcard,.mode,.sty,.sw,.photo-pick,.box,.bar-row .b,.days i,details.dm .pm,.photo-box .me-photo,.prof-fig img,.lbl .n,.steps i,.how .hn,.pol .ph{border:0!important;box-shadow:none!important}
+.sheet,.page,.bubble,.dtag,.ask,.how li,.note,.remember{background:#fff!important;border-radius:22px!important;box-shadow:var(--card)!important;transform:none!important}
+.sheet{padding:18px}
+.remember::before{display:none}
+.remember{margin:12px 0;padding:16px 18px;border-inline-start:4px solid var(--sun)!important}
+.remember:nth-of-type(even){border-inline-start-color:var(--rose)!important}
+.field{background:#fff!important;border-radius:16px!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;height:54px}
+.field:focus{box-shadow:inset 0 0 0 2px var(--rose)!important}
+.chip{background:#fff!important;border-radius:99px!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;font-weight:600}
+.chip.on,.chip.hot{background:var(--rose)!important;color:#fff!important;box-shadow:none!important}
+.lbl{font-weight:800!important;font-size:18px}
+.lbl .n{background:var(--sun-pale)!important;border-radius:50%!important}
+.steps i{width:28px;height:6px;border-radius:9px!important;background:#ebe3d8}
+.steps i.on{background:var(--rose)}
+.tabs{border:0;background:#fff;border-radius:16px;padding:4px;box-shadow:var(--card)}
+.tabs button{min-height:42px;border-radius:12px;font-weight:700;font-size:16px}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs button.on::after{display:none}
+.sticky-cta{background:linear-gradient(to bottom,rgba(250,246,241,0),var(--paper) 30%)}
+details.extra{border-top:1px solid var(--line)}
+details.extra summary::after{color:var(--rose)}
+.photo-pick{background:#fff!important;border-radius:22px!important;box-shadow:inset 0 0 0 2px var(--line)!important;color:var(--rose);border-style:dashed}
+
+/* item icon tiles (when there is no photo) */
+.tile{width:100%;height:100%;display:grid;place-items:center;background:var(--blush);color:var(--rose)}
+.tile .ic{width:26px;height:26px}
+.pol{padding:0!important;border-radius:20px!important;overflow:hidden;background:#fff;box-shadow:var(--card)!important;transform:none!important}
+.pol .ph{border-radius:0!important}
+.entry .ph{border-radius:15px!important;width:52px;height:52px;background:var(--blush)!important}
+
+/* home hero */
+.hero2{position:relative;overflow:hidden;border-radius:32px;padding:20px 20px 20px;margin:4px 0 0;background:var(--grad);color:#fff;box-shadow:0 18px 40px -22px rgba(208,67,93,.7)}
+.hero2::before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:#fff;opacity:.13;left:-80px;top:-90px}
+.hero2 > *{position:relative}
+.h2top{font-weight:700;font-size:15px;opacity:.95}
+.h2me{position:absolute!important;left:16px;top:14px;width:58px;height:58px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.h2me svg,.h2me img{width:100%;height:100%;display:block;object-fit:cover}
+.h2tm{font:900 56px/1 'Rubik',sans-serif;direction:ltr;text-align:right;margin:22px 0 8px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.h2tm.ready{font-size:34px;direction:rtl;line-height:1.15}
+.h2it{font:800 19px 'Rubik',sans-serif}
+.h2it .ils{font-size:.9em}
+.h2bar{height:12px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:14px;overflow:hidden}
+.h2bar i{display:block;height:100%;background:#fff;border-radius:9px;margin-right:auto;transition:width .9s linear}
+.h2ft{display:flex;gap:8px;margin-top:14px}
+.h2ft > *{flex:1;background:rgba(255,255,255,.18);border-radius:14px;padding:8px 11px;font-weight:600;font-size:13px;text-align:right;color:#fff}
+.h2ft b{display:block;font:800 17px 'Rubik',sans-serif}
+.hero2.idle{display:flex;align-items:flex-end;gap:8px;padding-bottom:0;min-height:230px}
+.hero2.idle .t{flex:1;padding-bottom:22px}
+.hero2.idle .t b{display:block;font:900 26px/1.15 'Rubik',sans-serif;margin:6px 0 8px}
+.hero2.idle .t p{margin:0;font-weight:600;font-size:16px;opacity:.95}
+.hero2.idle .fig-wrap{width:44%;flex:none;margin-bottom:-4px}
+.home-cta{margin-top:14px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 10px}
+.sec h2{margin:0}
+.sec span{font-weight:700;font-size:14px;color:var(--ink-2)}
+.qrow{display:flex;gap:12px;align-items:center;width:100%;background:#fff;border-radius:22px;padding:12px;margin:0 0 10px;box-shadow:var(--card);text-align:right}
+.qrow.on{box-shadow:inset 0 0 0 2px var(--rose),var(--card)}
+.qrow .ph{width:50px;height:50px;border-radius:15px;overflow:hidden;flex:none}
+.qrow .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.qrow .t{flex:1;min-width:0;font:800 16px 'Rubik',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .t small{display:block;font:600 13px 'Assistant',sans-serif;color:var(--ink-2);margin-top:2px}
+.qrow .a{font:900 18px 'Rubik',sans-serif;text-align:left;white-space:nowrap}
+.qrow .a small{display:block;font:700 12px 'Assistant',sans-serif;color:var(--ink-2);direction:ltr;font-variant-numeric:tabular-nums}
+.pill{font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--blush);color:var(--rose);white-space:nowrap}
+.notes{gap:10px;margin-top:18px}
+.note{min-height:128px;padding:14px!important;justify-content:flex-start;gap:4px}
+.note .nic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;margin-bottom:6px}
+.note b{font-size:17px!important;font-weight:800!important}
+.note small{font-size:14px}
+.note .money{font-size:24px!important}
+.note.n1 .nic{background:var(--sun-pale);color:#c98a12}.note.n2 .nic{background:var(--blush);color:var(--rose)}
+.note.n3 .nic{background:#ece8fb;color:#6d5bd0}.note.n4 .nic{background:var(--sage-pale);color:#2f7d4c}
+.note.n2{padding-left:14px!important}
+.note .peek{display:none}
+
+/* add / decide */
+.ask{padding:16px 16px 0!important;background:var(--blush)!important}
+.ask h3{font-weight:800!important;font-size:20px}
+.dcard{background:#fff!important;border-radius:20px!important;box-shadow:var(--card)!important;padding:10px 4px}
+.dcard.on{background:var(--sun-pale)!important;box-shadow:inset 0 0 0 2px var(--sun)!important}
+.dcard.none .qm{border:2px dashed var(--line)!important;font-family:'Rubik',sans-serif;color:var(--ink-2)}
+.bubble b{color:var(--rose)}
+.checks{border:0;background:#fff;border-radius:22px;padding:0 14px;box-shadow:var(--card)}
+.check{border-bottom:1px solid var(--line)!important}
+.check:last-child{border-bottom:0!important}
+.box{background:#f4efe8!important;border-radius:10px!important}
+.check.on .box{background:var(--blush)!important}
+.verdict{color:var(--rose)}
+.dtag b{color:var(--rose)}
+
+/* list */
+.page{padding:4px 14px!important}
+.entry+.entry,.acts+.entry{border-top:1px solid var(--line)!important}
+.entry .nm{font-family:'Rubik',sans-serif;font-weight:800}
+.entry .amt{font-weight:900!important}
+.st{transform:none;border:0!important;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.st.waiting{background:var(--sun-pale);color:#9a6a0c}
+.st.ready{background:var(--rose);color:#fff}
+.st.skipped{background:var(--sage-pale);color:#2f7d4c}
+.st.bought{background:var(--blush);color:var(--rose)}
+.st.broke,.st.logged{background:#f1ece5;color:var(--ink-2)}
+.day{border-top:0!important;font-size:15px!important;font-weight:800!important;color:var(--ink-2);margin-top:16px}
+.del button{text-decoration:none;color:var(--ink-2)}
+
+/* insights */
+.bravo{background:var(--grad)!important;color:#fff;border-radius:28px!important;box-shadow:0 18px 40px -22px rgba(208,67,93,.7)!important;padding:18px 20px}
+.bravo p{opacity:.95}
+.bravo .sum{font-size:40px}
+.facts{border:0;gap:8px}
+.fact{background:#fff;border-radius:20px;box-shadow:var(--card);padding:14px 6px}
+.fact+.fact{border:0}
+.fact b{font-size:28px!important}
+.fact small{font-size:13px}
+.mine{background:var(--ink)!important;border-radius:26px!important}
+.mine small{color:var(--sun)}
+.mine .art{background:#fff!important}
+.mine .todo{border-top:1px solid rgba(255,255,255,.15)}
+.chart{background:#fff;border-radius:22px;box-shadow:var(--card);padding:16px}
+.chart h3{font-weight:800!important;font-size:17px}
+.bar-row .b{background:#f4efe8!important;border-radius:9px!important;height:12px}
+.bar-row .b i{border:0;border-radius:9px}
+
+/* challenge */
+.chal-h{font-weight:900!important}
+.days i{border:0!important;background:#f4efe8;color:var(--ink-2)}
+.days i.done{background:var(--grad)!important;color:#fff}
+.days i.today{box-shadow:inset 0 0 0 2.5px var(--rose)!important;color:var(--ink)}
+.days i.done.today{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--rose)!important;color:#fff}
+.dmw{background:#fff;border-radius:22px;box-shadow:var(--card);padding:0 14px}
+details.dm{border-bottom:1px solid var(--line)!important}
+details.dm:first-of-type{border-top:0!important}
+details.dm:last-of-type{border-bottom:0!important}
+details.dm .t b{font-weight:800!important;font-size:17px}
+details.dm .pm{background:#f4efe8!important;color:var(--ink)}
+details.dm .body b,details.dm .cnt{color:var(--rose)}
+.tipw{background:#fff;border-radius:22px;box-shadow:var(--card);padding:0 14px}
+.tip{border-bottom:1px solid var(--line)!important}
+.tip:last-child{border-bottom:0!important}
+.tip b{font-weight:800!important;font-size:17px}
+
+/* more */
+.prof{background:var(--grad)!important;color:#fff;border-radius:28px!important;align-items:center;padding:16px!important}
+.prof-fig{width:96px;height:96px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.4)}
+.prof-fig svg,.prof-fig img{width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;object-fit:cover;display:block}
+.prof-t{padding:0}
+.prof-t b{font-weight:900!important}
+.prof-t .btn{background:#fff!important;color:var(--ink)!important;min-height:44px;font-size:15px!important;box-shadow:none!important}
+.rows{border:0!important;background:#fff;border-radius:22px;box-shadow:var(--card);padding:0 14px}
+.rows > *{border-bottom:1px solid var(--line)!important}
+.rows > *:last-child{border-bottom:0!important}
+.rows button .x{text-decoration:none;font-weight:600}
+.rows button::after{content:'';width:8px;height:8px;border:solid var(--ink-2);border-width:0 0 2px 2px;transform:rotate(45deg);flex:none;margin-inline-start:6px}
+.rows .ri{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:#f4efe8;color:var(--ink)}
+.rows .danger .ri{background:var(--blush);color:var(--rose)}
+.rows .danger .x{color:var(--rose)}
+.look-stage{background:var(--grad)!important;border-radius:28px!important}
+.mode{background:#fff!important;border-radius:16px!important;box-shadow:var(--card)!important;font-weight:800!important}
+.mode.on{background:var(--ink)!important;color:#fff}
+.opt-h{font-weight:800!important;font-size:16px}
+.sw{box-shadow:0 0 0 1.5px rgba(31,27,34,.08)!important}
+.sw.on{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--rose)!important}
+.sty{background:#fff!important;border-radius:16px!important;box-shadow:var(--card)!important}
+.sty.on{background:var(--sun-pale)!important;box-shadow:0 0 0 2px var(--rose)!important}
+.photo-box .me-photo{border-radius:50%!important;box-shadow:0 0 0 4px #fff,var(--card)!important}
+
+/* splash */
+.splash-v .motto{color:#fff}
+.splash-v .btn{background:#fff!important;color:var(--ink)!important}
+.onb .sheet.rule{background:#fff!important}
+body.splash .onb,body.splash .onb .hint{color:#fff}
+.rule cite{color:var(--ink-2)}
+
+/* nav: line icons and a raised + in the middle */
+.nav{background:rgba(255,255,255,.95)!important;border-top:1px solid var(--line)!important;padding:6px 4px calc(env(safe-area-inset-bottom) + 4px)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--ink-2);min-height:52px}
+.nav button .ic{width:24px;height:24px}
+.nav button.on{color:var(--rose)!important}
+.nav button.on::before{display:none}
+.nav .fab{flex:none;width:58px;height:58px;min-height:58px;border-radius:20px;background:var(--grad);color:#fff!important;margin:-26px 4px 0;box-shadow:0 10px 24px rgba(208,67,93,.35)}
+.nav .fab .ic{width:26px;height:26px;stroke-width:2.2}
+.ready-pill{background:var(--blush)!important;color:var(--rose)!important;border-radius:16px!important;font-family:'Rubik',sans-serif;font-weight:800;min-height:44px;box-shadow:none!important}
+.view:has(.hero2[data-hero]) .ready-pill{display:none}
+.toast{border-radius:16px}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <nav class="nav" id="nav" hidden aria-label="ניווט">
   <div class="nav-in">
-    <button data-go="home">בית</button>
-    <button data-go="list">הרשימה</button>
-    <button data-go="challenge">האתגר</button>
-    <button data-go="insights">תובנות</button>
-    <button data-go="more">עוד</button>
+    <button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>בית</button>
+    <button data-go="list"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>הרשימה</button>
+    <button class="fab" data-new aria-label="פריט חדש"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button data-go="challenge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg>האתגר</button>
+    <button data-go="insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>תובנות</button>
+    <button data-go="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>עוד</button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -762,7 +977,15 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2400);
 }
-const photo = it => it.photo ? `<img src="${it.photo}" alt="">` : BAG;
+const UI = { bag: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  coin: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-.9-1.5-1.3-2.5-1.3-1.5 0-2.6.8-2.6 1.9 0 2.6 5.3 1.4 5.3 4 0 1.1-1.2 1.9-2.7 1.9-1.1 0-2.1-.5-2.6-1.3M12 6.5v1.7M12 15.8v1.7"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  list: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  imp: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', exp: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>', shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
+  imp2: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>' };
+const ic = (n, z) => `<svg class="ic" viewBox="0 0 24 24"${z ? ` style="width:${z}px;height:${z}px"` : ''} aria-hidden="true">${UI[n] || ''}</svg>`;
+const photo = it => it.photo ? `<img src="${it.photo}" alt="">` : `<span class="tile">${ic('bag')}</span>`;
 function storeLine(it) {
   const label = esc(it.store || host(it.link) || '');
   if (it.link) return `<a class="store" href="${esc(it.link)}" target="_blank" rel="noopener">${label || 'לחנות'}</a>`;
@@ -773,6 +996,7 @@ function storeLine(it) {
 let view = 'home', param = null, draft = null, focusId = null, listTab = 'waiting', insTab = 'week', lookDraft = null;
 function go(v, p) { if (v !== 'look') lookDraft = null; view = v; param = p ?? null; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.nav [data-go]').forEach(a => a.addEventListener('click', () => go(a.dataset.go)));
+document.querySelector('.nav [data-new]').addEventListener('click', () => act('new'));
 
 const TABS = { home: 'home', list: 'list', challenge: 'challenge', insights: 'insights', more: 'more', add: 'home', decide: 'home', tips: 'more', rule: 'more', look: 'more' };
 function render(quiet) {
@@ -902,48 +1126,38 @@ function vHome() {
   let body;
   if (it) {
     const ready = isReady(it);
-    body = `<section class="stage">${HILL}
-      <div class="stage-t">${ready ? 'עברו 24 שעות!' : 'הטיימר שלך פעיל'}</div>
-      <div class="stage-row">
-        <div class="fig-wrap">${hero(ready ? 'think' : 'wait', S.me, { coin: true })}</div>
-        <div class="big-ring" data-ring="${it.id}">
-          <svg viewBox="-12 -12 244 244" aria-hidden="true">
-            <circle cx="110" cy="110" r="${R}" fill="none" stroke="rgba(28,29,34,.13)" stroke-width="12"/>
-            <circle cx="110" cy="110" r="86" fill="#F2C14E" stroke="${K}" stroke-width="2.5"/>
-            <circle cx="110" cy="110" r="74" fill="none" stroke="#D69E2E" stroke-width="3"/>
-            <circle class="bar" cx="110" cy="110" r="${R}" fill="none" stroke="#C8375A" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 110 110)"/>
-            <circle class="knob" r="9" cx="110" cy="10" fill="${K}" stroke="#FFFBF3" stroke-width="3"/>
-          </svg>
-          <div class="center">${ready ? '<div class="ready-t">הגיע הזמן להחליט</div>' : DIG}</div>
-        </div>
-      </div>
-      <div class="cap"><b>${esc(it.name)}</b> <span class="pr">| ${money(it.price)}</span>
-        <p>${ready ? 'את עדיין רוצה? יש מקום בתקציב? המחיר הגיוני?' : 'מחכות 24 שעות ומחליטות חכם יותר'}</p></div>
+    body = `<section class="hero2" data-hero="${it.id}">
+      <div class="h2top">${ready ? 'עברו 24 שעות!' : 'הטיימר שלך פעיל'}</div>
+      <div class="h2me">${headArt()}</div>
+      ${ready ? '<div class="h2tm ready">הגיע הזמן להחליט</div>' : '<div class="h2tm" data-hms></div>'}
+      <div class="h2it"><b>${esc(it.name)}</b> · ${money(it.price)}</div>
+      <div class="h2bar"><i data-prog></i></div>
+      <div class="h2ft"><button data-go2="list">מחכה<b>${w.length === 1 ? 'פריט אחד' : w.length + ' פריטים'}</b></button><button data-go2="insights">חסכת עד היום<b>${money(savedTotal())}</b></button></div>
     </section>
-    <div class="btn-stack">
-      ${ready ? `<button class="btn dark" data-act="decide" data-id="${it.id}">בואי נחליט</button>` : ''}
-      <button class="btn${ready ? ' ghost' : ''}" data-act="new">אני רוצה לקנות עכשיו</button>
+    <div class="btn-stack home-cta">
+      ${ready ? `<button class="btn hot" data-act="decide" data-id="${it.id}">בואי נחליט</button>` : ''}
+      <button class="btn${ready ? ' ghost' : ''}" data-act="new">${ic('plus')}אני רוצה לקנות עכשיו</button>
     </div>`;
   } else {
-    body = `<section class="stage">${HILL}
-      <div class="stage-t">אין טיימר פעיל</div>
-      <div class="cover-fig">${hero('stand', S.me, { coin: true, arrow: true })}</div>
+    body = `<section class="hero2 idle">
+      <div class="t"><div class="h2top">אין טיימר פעיל</div><b>מתחשק לך לקנות משהו שלא תכננת?</b><p>עוצרות כאן קודם.</p></div>
+      <div class="fig-wrap">${hero('stand', S.me)}</div>
     </section>
-    <p class="stage-p">מתחשק לך לקנות משהו שלא תכננת?<br>עוצרות כאן קודם.</p>
-    <div class="btn-stack" style="margin-top:12px"><button class="btn" data-act="new">אני רוצה לקנות עכשיו</button></div>
+    <div class="btn-stack home-cta"><button class="btn" data-act="new">${ic('plus')}אני רוצה לקנות עכשיו</button></div>
     ${S.items.length ? '' : `<h2>איך זה עובד?</h2>${howItWorks(false)}`}`;
   }
-  const queue = w.length > 1 ? `<h2>בעגלה, מחכות יום (${w.length})</h2><div class="queue">${w.map(q => `
-    <button class="pol${q === it ? ' on' : ''}" data-focus="${q.id}" aria-pressed="${q === it}"><div class="ph">${photo(q)}</div><b>${esc(q.name)}</b>
-    <small data-left="${q.id}"></small></button>`).join('')}</div>` : '';
+  const queue = w.length > 1 ? `<div class="sec"><h2>בעגלה, מחכות יום</h2><span>${w.length} פריטים</span></div>${w.map(q => `
+    <button class="qrow${q === it ? ' on' : ''}" data-focus="${q.id}" aria-pressed="${q === it}"><span class="ph">${photo(q)}</span>
+      <span class="t">${esc(q.name)}<small>נכנס ${dayLabel(q.createdAt)} ב-${hhmm(q.createdAt)}</small></span>
+      ${isReady(q) ? '<span class="pill">להחלטה</span>' : `<span class="a">${money(q.price)}<small data-left="${q.id}"></small></span>`}</button>`).join('')}` : '';
   const rem = REMINDERS[new Date().getDate() % REMINDERS.length];
   return `${header(hi, 'זכרי: לא כל רצון הוא צורך.')}
     ${body}${queue}
     <div class="notes">
-      <button class="note n1" data-go2="insights"><small>חסכת לעצמך:</small><span class="money">${money(savedTotal())}</span><b>הסטטיסטיקה שלי</b></button>
-      <button class="note n2" data-go2="challenge" data-anchor="demons"><b>השדונים</b><small>איזה שדון דיבר?</small><span class="peek">${demonArt('temp')}</span></button>
-      <button class="note n3" data-go2="tips"><b>זכרי!</b><small>${esc(rem)}</small></button>
-      <button class="note n4" data-go2="list"><b>רשימת קניות</b><small>היומן של כל מה שרצית</small></button>
+      <button class="note n1" data-go2="insights"><span class="nic">${ic('coin', 22)}</span><small>חסכת לעצמך</small><span class="money">${money(savedTotal())}</span></button>
+      <button class="note n2" data-go2="challenge" data-anchor="demons"><span class="nic">${ic('spark', 22)}</span><b>השדונים</b><small>איזה שדון דיבר?</small></button>
+      <button class="note n3" data-go2="tips"><span class="nic">${ic('bulb', 22)}</span><b>זכרי!</b><small>${esc(rem)}</small></button>
+      <button class="note n4" data-go2="list"><span class="nic">${ic('list', 22)}</span><b>רשימת קניות</b><small>היומן של כל מה שרצית</small></button>
     </div>`;
 }
 
@@ -957,7 +1171,7 @@ function vAdd() {
     <input class="field" id="f-name" placeholder="למשל: נעלי סניקרס" value="${esc(d.name)}">
     <div class="shek" style="margin-top:10px"><input class="field" id="f-price" type="number" inputmode="decimal" min="0" placeholder="מחיר" aria-label="מחיר" value="${esc(d.price)}"></div>
     <details class="extra"${d.photo || d.store || d.link || d.place ? ' open' : ''}><summary>עוד פרטים (לא חובה)</summary>
-      <button class="photo-pick" data-act="photo">${d.photo ? `<img src="${d.photo}" alt="">` : `${BAG}<span>הוספת תמונה</span>`}</button>
+      <button class="photo-pick" data-act="photo">${d.photo ? `<img src="${d.photo}" alt="">` : `${ic('cam', 30)}<span>הוספת תמונה</span>`}</button>
       <div class="pair">
         <input class="field" id="f-store" placeholder="חנות" aria-label="חנות" value="${esc(d.store)}">
         <input class="field" id="f-link" type="url" inputmode="url" dir="ltr" placeholder="קישור" aria-label="קישור למוצר" value="${esc(d.link)}" style="text-align:right">
@@ -1111,20 +1325,20 @@ function vChallenge() {
         <li>מה רציתי לקנות, וכמה זה עולה.</li><li>מתי ואיפה זה קרה.</li><li>איך הרגשתי באותו רגע.</li><li>איזה שדון דיבר.</li></ol>`}
     </div>
     <h2 id="demons">חמשת השדונים</h2>
-    ${DEMONS.map(d => `<details class="dm"><summary>${demonArt(d.id)}<span class="t"><b>${esc(d.name)}</b><q>${esc(d.says)}</q>${cnt(d.id) ? `<span class="cnt">ביומן שלך: ${cnt(d.id)}</span>` : ''}</span><span class="pm" aria-hidden="true">+</span></summary>
-      <div class="body"><p><b>איך מזהים?</b> ${esc(d.sign)}</p><p><b>מה עושים?</b> ${esc(d.todo)}</p></div></details>`).join('')}`;
+    <div class="dmw">${DEMONS.map(d => `<details class="dm"><summary>${demonArt(d.id)}<span class="t"><b>${esc(d.name)}</b><q>${esc(d.says)}</q>${cnt(d.id) ? `<span class="cnt">ביומן שלך: ${cnt(d.id)}</span>` : ''}</span><span class="pm" aria-hidden="true">+</span></summary>
+      <div class="body"><p><b>איך מזהים?</b> ${esc(d.sign)}</p><p><b>מה עושים?</b> ${esc(d.todo)}</p></div></details>`).join('')}</div>`;
 }
 
 function vTips() {
   return `${header('טיפים', '', true)}
-    ${DEMONS.map(d => `<div class="tip">${demonArt(d.id)}<div><b>${esc(d.name)}</b><p>${esc(d.todo)}</p></div></div>`).join('')}
+    <div class="tipw">${DEMONS.map(d => `<div class="tip">${demonArt(d.id)}<div><b>${esc(d.name)}</b><p>${esc(d.todo)}</p></div></div>`).join('')}</div>
     <h2>זכרי!</h2>
     ${REMINDERS.map(r => `<div class="remember"><span>${esc(r)}</span></div>`).join('')}`;
 }
 
 function vRule() {
   return `${header('מה זה חוק 24 השעות?', '', true)}
-    <div class="stage" style="padding-bottom:0">${HILL}<div class="cover-fig">${hero('stand', S.me, { coin: true, arrow: true })}</div></div>
+    <section class="hero2 idle"><div class="t"><div class="h2top">חוק 24 השעות</div><b>עוצרות. מחכות. מחליטות נכון.</b></div><div class="fig-wrap">${hero('stand', S.me)}</div></section>
     <div class="sheet rule"><p>${RULE}</p><cite>לינוי הדר | להיות פשוט עצמאית, פיננסית.</cite></div>`;
 }
 
@@ -1137,7 +1351,7 @@ function vMore() {
   const m = S.me;
   return `${header('עוד', '', false)}
     <section class="prof">
-      <div class="prof-fig">${m.mode === 'photo' && m.photo ? `<img src="${m.photo}" alt="התמונה שלך">` : figure(m.av, 'hello', { vb: '36 16 132 150' })}</div>
+      <div class="prof-fig">${headArt(m)}</div>
       <div class="prof-t"><b>${esc(S.name) || 'הדמות שלי'}</b><button class="btn sm" data-go2="look">לשנות דמות או תמונה</button></div>
     </section>
     <div class="rows">
@@ -1145,15 +1359,15 @@ function vMore() {
       <label><span class="x">החוק חל על קניות מעל</span><span class="shek"><input class="field" id="m-th" type="number" inputmode="numeric" min="0" value="${S.threshold}"></span></label>
     </div>
     <div class="rows">
-      <button data-go2="tips"><span class="x">טיפים</span></button>
-      <button data-go2="challenge" data-anchor="demons"><span class="x">חמשת השדונים</span></button>
-      <button data-act="rule"><span class="x">מה זה חוק 24 השעות?</span></button>
-      <button data-act="privacy"><span class="x">מדיניות פרטיות</span></button>
+      <button data-go2="tips"><span class="ri">${ic('bulb')}</span><span class="x">טיפים</span></button>
+      <button data-go2="challenge" data-anchor="demons"><span class="ri">${ic('spark')}</span><span class="x">חמשת השדונים</span></button>
+      <button data-act="rule"><span class="ri">${ic('imp2')}</span><span class="x">מה זה חוק 24 השעות?</span></button>
+      <button data-act="privacy"><span class="ri">${ic('shield')}</span><span class="x">מדיניות פרטיות</span></button>
     </div>
     <div class="rows">
-      <button data-act="export"><span class="x">גיבוי לקובץ</span></button>
-      <button data-act="import"><span class="x">שחזור מגיבוי</span></button>
-      <button data-act="wipe" class="danger"><span class="x">מחיקת כל הנתונים</span></button>
+      <button data-act="export"><span class="ri">${ic('exp')}</span><span class="x">גיבוי לקובץ</span></button>
+      <button data-act="import"><span class="ri">${ic('imp')}</span><span class="x">שחזור מגיבוי</span></button>
+      <button data-act="wipe" class="danger"><span class="ri">${ic('trash')}</span><span class="x">מחיקת כל הנתונים</span></button>
     </div>
     <div class="sheet"><b class="display" style="font-size:20px">להתקין כאפליקציה</b>
       <p class="hint" style="margin:6px 0 0">באייפון: כפתור השיתוף בספארי ואז "הוספה למסך הבית". באנדרואיד: התפריט בכרום ואז "התקנת אפליקציה".</p>
@@ -1426,6 +1640,12 @@ function tick() {
     const ang = (-90 + 360 * frac) * Math.PI / 180; // knob sits at the end of the remaining arc
     const k = el.querySelector('.knob'); k.setAttribute('cx', 110 + 100 * Math.cos(ang)); k.setAttribute('cy', 110 + 100 * Math.sin(ang));
     const dg = el.querySelectorAll('[data-dig] b'); if (dg.length) hms(rem).split(':').forEach((v, i) => dg[i].textContent = v);
+  });
+  document.querySelectorAll('[data-hero]').forEach(el => {
+    const it = S.items.find(i => i.id === el.dataset.hero); if (!it) return;
+    const rem = Math.max(0, endOf(it) - Date.now());
+    const t = el.querySelector('[data-hms]'); if (t) t.textContent = hms(rem);
+    const b = el.querySelector('[data-prog]'); if (b) b.style.width = (100 * (1 - rem / DAY)).toFixed(2) + '%';
   });
   document.querySelectorAll('[data-left]').forEach(el => {
     const it = S.items.find(i => i.id === el.dataset.left); if (it) el.textContent = isReady(it) ? 'להחלטה' : hms(endOf(it) - Date.now());
