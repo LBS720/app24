@@ -645,6 +645,17 @@ body.splash .onb,body.splash .onb .hint{color:#fff}
 .ready-pill{background:var(--blush)!important;color:var(--rose)!important;border-radius:16px!important;font-family:'Rubik',sans-serif;font-weight:800;min-height:44px;box-shadow:none!important}
 .view:has(.hero2[data-hero]) .ready-pill{display:none}
 .toast{border-radius:16px}
+.cons{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:22px;box-shadow:var(--card);padding:16px;margin:14px 0}
+.cons .nic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--blush);color:var(--rose)}
+.cons b{display:block;font:800 17px/1.3 'Rubik',sans-serif}
+.cons p{margin:4px 0 10px;font-size:15px;color:var(--ink-2);line-height:1.45}
+.cons .row2{display:flex;gap:14px;align-items:center}
+.cons .btn.sm{width:auto;min-height:44px;font-size:15px!important;padding:0 18px;text-decoration:none}
+.cons .link{min-height:44px;color:var(--ink-2);font-weight:700}
+.rows a{color:inherit;text-decoration:none}
+.rows a::after{content:'';width:8px;height:8px;border:solid var(--ink-2);border-width:0 0 2px 2px;transform:rotate(45deg);flex:none;margin-inline-start:6px}
+.rows .rsub{display:block;font-size:13px;font-weight:600;color:var(--ink-2)}
+.cons .ri{display:none}
 </style>
 </head>
 <body>
@@ -977,13 +988,18 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2400);
 }
+/* Consulting funnel: a quiet invitation, never in the way. "לא עכשיו" hides it for 30 days. */
+const JOIN = place => `https://hafinancit.co.il/join?p=app24-${place}&utm_source=app24&utm_medium=${place}`;
+const consultOk = () => (S.consultQuiet || 0) < Date.now();
+const consCard = (place, title) => consultOk() ? `<div class="cons"><span class="nic">${ic('chat', 22)}</span><div><b>${title}</b><p>ליווי כלכלי אישי, מבית הפיננסית. מתחילים בשיחת היכרות חינם.</p>
+  <div class="row2"><a class="btn sm" href="${JOIN(place)}" target="_blank" rel="noopener">לשיחת היכרות</a><button class="link" data-act="quietcons">לא עכשיו</button></div></div></div>` : '';
 const UI = { bag: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>', plus: '<path d="M12 5v14M5 12h14"/>',
   coin: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-.9-1.5-1.3-2.5-1.3-1.5 0-2.6.8-2.6 1.9 0 2.6 5.3 1.4 5.3 4 0 1.1-1.2 1.9-2.7 1.9-1.1 0-2.1-.5-2.6-1.3M12 6.5v1.7M12 15.8v1.7"/>',
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   list: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   imp: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', exp: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>', shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
-  imp2: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>' };
+  imp2: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>' };
 const ic = (n, z) => `<svg class="ic" viewBox="0 0 24 24"${z ? ` style="width:${z}px;height:${z}px"` : ''} aria-hidden="true">${UI[n] || ''}</svg>`;
 const photo = it => it.photo ? `<img src="${it.photo}" alt="">` : `<span class="tile">${ic('bag')}</span>`;
 function storeLine(it) {
@@ -1297,6 +1313,8 @@ function vInsights() {
   if (top) out += `<div class="mine"><div><small>זה השדון שלך</small><div class="dn">${esc(top.name)}</div><span class="says">${esc(top.says)}</span></div>
     <div class="art">${demonArt(top.id)}</div>
     <div class="todo"><b>מה עושים? </b>${esc(top.todo)}</div></div>`;
+  const broke = list.filter(i => i.status === 'broke').length;
+  if (ruled.length >= 3 && (broke >= 2 || bought > skipped)) out += consCard('insights', top ? `${esc(top.name)} חוזר אצלך? אפשר לבנות יחד תוכנית.` : 'רוצה שמישהי תעבור על זה איתך?');
   if (feels.length) out += barsBlock(`הרגשות שהפעילו אותך ${word}`, feels);
   if (demons.length > 1) out += barsBlock('מי דיבר הכי הרבה', demons, k => demonOf(k).short);
   out += barsBlock('מתי זה קורה', count(list.map(i => partOfDay(i.createdAt))));
@@ -1321,7 +1339,7 @@ function vChallenge() {
       <div class="chal-h">${first ? (todayIdx >= 14 ? 'סיימת שבועיים!' : `יום ${dayN} מתוך 14`) : 'השבועיים מתחילים ברשומה הראשונה'}</div>
       <div class="days" role="img" aria-label="יום ${dayN} מתוך 14">${days}</div>
       <p style="margin:14px 0 0">${todayIdx >= 14 ? 'עברי על היומן. בטח תגלי דפוס: שעה ביום, רגש מסוים או שדון אחד שחוזר שוב ושוב. זה השדון שלך.' : 'במשך שבועיים, בכל פעם שמתחשק לך לקנות משהו שלא תכננת (לא קניות סופר רגילות), עצרי ורשמי:'}</p>
-      ${todayIdx >= 14 ? `<div class="btn-stack"><button class="btn" data-go2="insights">לתובנות שלי</button></div>` : `<ol class="steps4">
+      ${todayIdx >= 14 ? `<div class="btn-stack"><button class="btn" data-go2="insights">לתובנות שלי</button></div>${consCard('challenge-end', 'גילית את הדפוס שלך. רוצה לבנות ממנו תוכנית?')}` : `<ol class="steps4">
         <li>מה רציתי לקנות, וכמה זה עולה.</li><li>מתי ואיפה זה קרה.</li><li>איך הרגשתי באותו רגע.</li><li>איזה שדון דיבר.</li></ol>`}
     </div>
     <h2 id="demons">חמשת השדונים</h2>
@@ -1361,6 +1379,7 @@ function vMore() {
     <div class="rows">
       <button data-go2="tips"><span class="ri">${ic('bulb')}</span><span class="x">טיפים</span></button>
       <button data-go2="challenge" data-anchor="demons"><span class="ri">${ic('spark')}</span><span class="x">חמשת השדונים</span></button>
+      <a href="${JOIN('settings')}" target="_blank" rel="noopener"><span class="ri">${ic('chat')}</span><span class="x">ליווי כלכלי אישי<small class="rsub">שיחת היכרות חינם, מבית הפיננסית</small></span></a>
       <button data-act="rule"><span class="ri">${ic('imp2')}</span><span class="x">מה זה חוק 24 השעות?</span></button>
       <button data-act="privacy"><span class="ri">${ic('shield')}</span><span class="x">מדיניות פרטיות</span></button>
     </div>
@@ -1599,6 +1618,7 @@ function act(a, id) {
       break;
     }
     case 'decide': go('decide', id); break;
+    case 'quietcons': S.consultQuiet = Date.now() + 30 * DAY; save(); render(true); toast('בסדר, לא נציע שוב בחודש הקרוב'); break;
     case 'skip':
       if (!it) return;
       it.status = 'skipped'; it.decidedAt = Date.now(); unremind(it); save(); go('home');
