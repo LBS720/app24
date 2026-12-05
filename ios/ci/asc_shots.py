@@ -1,6 +1,6 @@
 """Replace the iPhone screenshots of one App Store version through the App Store Connect API.
 Run by .github/workflows/asc-shots.yml:  python3 ios/ci/asc_shots.py 3.0.0
-6.7"/6.9" set  <- store/shots/*.png     (1284x2778)
+6.5" set       <- store/shots/*.png     (1284x2778)
 6.1"/6.3" set  <- store/shots-6.1/*.png (1179x2556), only if that set already exists.
 The key never leaves the runner and is never printed."""
 import glob, hashlib, json, os, sys, time, urllib.request, urllib.error
@@ -27,7 +27,7 @@ def call(method, path, body=None):
         raise SystemExit(1)
 
 
-SOURCES = {"APP_IPHONE_67": "store/shots", "APP_IPHONE_69": "store/shots", "APP_IPHONE_61": "store/shots-6.1", "APP_IPHONE_63": "store/shots-6.1"}
+SOURCES = {"APP_IPHONE_65": "store/shots", "APP_IPHONE_61": "store/shots-6.1"}
 
 ver = sys.argv[1]
 vs = call("GET", f"/apps/{APP}/appStoreVersions?filter[platform]=IOS&filter[versionString]={ver}")["data"]
@@ -39,10 +39,9 @@ for loc in call("GET", f"/appStoreVersions/{vid}/appStoreVersionLocalizations")[
     sets = call("GET", f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]
     have = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in sets}
     print("  sets:", list(have))
-    if not any(t in have for t in ("APP_IPHONE_67", "APP_IPHONE_69")):
-        have["APP_IPHONE_67"] = call("POST", "/appScreenshotSets", {"data": {"type": "appScreenshotSets",
-            "attributes": {"screenshotDisplayType": "APP_IPHONE_67"},
-            "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}}}})["data"]["id"]
+    # 1284x2778 belongs to the 6.5" set; a 6.7" set (1290x2796) made by mistake is removed.
+    if "APP_IPHONE_67" in have:
+        call("DELETE", f"/appScreenshotSets/{have.pop('APP_IPHONE_67')}"); print("  removed APP_IPHONE_67 set")
     for dtype, sid in have.items():
         if dtype not in SOURCES:
             print("  leaving", dtype); continue
